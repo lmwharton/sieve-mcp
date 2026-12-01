@@ -3,11 +3,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io)
 
+<p align="center">
+  <img src="assets/sieve-icon-400.png" alt="Sieve logo" width="160">
+</p>
+
 # Sieve MCP Server — AI-Powered Venture Capital Due Diligence
 
-**The first MCP server purpose-built for venture capital.** Drop a company name into Claude, Cursor, or Windsurf and get a quantified investment memo in 5 minutes — not a ChatGPT summary, a real analyst-grade IMPACT-X assessment with every claim verified against evidence.
+**Sieve gives authenticated MCP clients access to the diligence in your Sieve account.** Read deals, data rooms, completed results, memos, and usage; start a new or confirmed re-screen only when requested. Responses include available evidence and open questions when the underlying analysis provides them.
 
-> **"Screen a startup called Acme Corp"** → Sieve researches the company, scores it across 7 dimensions, verifies every claim, and tells you: **Take the meeting** or **Pass**.
+> **"Show me the existing Sieve results for Acme Corp"** → Sieve retrieves the completed diligence available to your API key. Starting or re-running a screen is a separate, credit-consuming request.
 
 ## Why Sieve?
 
@@ -114,14 +118,54 @@ Add to your MCP settings:
 }
 ```
 
+### Cline
+
+In the Cline IDE extension, open **MCP Servers** → **Configure** → **Configure MCP Servers**, then add:
+
+```json
+{
+  "mcpServers": {
+    "sieve": {
+      "command": "uvx",
+      "args": ["sieve-mcp"],
+      "env": {
+        "SIEVE_API_KEY": "your-api-key"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+Cline CLI uses the same server definition in `~/.cline/data/settings/cline_mcp_settings.json` (or the path set by `CLINE_MCP_SETTINGS_PATH`). Keep `autoApprove` empty so Cline asks before tools that create data or spend a screen credit.
+
+For a no-credit connection smoke test, ask Cline:
+
+> Call `sieve_usage` and report my tier and remaining screen allowance. Do not start a screen.
+
+`sieve_usage` only reads account usage; it does not consume a screen credit. Confirm that all eight tools below appear before starting analysis.
+
 ## Available Tools
 
-| Tool | What it does | Read-only |
+| Tool | What it does | Effect |
 |---|---|---|
-| `sieve_screen` | Start a Quick Screen — pass a company name, optional website URL, pitch deck text, or description | No |
-| `sieve_status` | Poll analysis progress — see which dimensions are complete and current scores | Yes |
-| `sieve_summary` | Get the full investment memo — Sieve Score, recommendation, strengths, concerns, evidence | Yes |
-| `sieve_usage` | Check how many screens you've used this billing period | Yes |
+| `sieve_dataroom_add` | Add a file, text, or URL to a deal's data room; creates the deal when needed | Writes account data; does not start a screen |
+| `sieve_dataroom` | List the documents and processing state in a deal's data room | Read-only |
+| `sieve_screen` | Start a Quick Screen for a deal or company | Consumes one monthly screen credit when a new analysis starts |
+| `sieve_status` | Poll analysis progress and current scores | Read-only |
+| `sieve_results` | Get completed diligence results, including score, decision, strengths, and concerns | Read-only |
+| `sieve_deals` | List or search deals in the pipeline | Read-only |
+| `sieve_memo` | Retrieve an existing investment memo, or generate one with `generate=true` | Read-only by default; `generate=true` creates a new memo |
+| `sieve_usage` | Check tier, monthly screen usage, and allowance | Read-only; no screen credit consumed |
+
+### Confirmation and screen credits
+
+- Starting a new analysis with `sieve_screen` consumes one monthly screen credit. Free-tier credits are included before a paid plan is needed.
+- If a deal already has a completed screen, the default `confirm=false` returns that existing result without consuming another credit. Set `confirm=true` only after the user explicitly approves a credit-consuming re-screen.
+- `sieve_dataroom_add` changes account data but does not start an analysis. Call `sieve_screen` separately when the data room is ready.
+- `sieve_memo` retrieves an existing memo by default. Set `generate=true` only when the user explicitly asks to create or regenerate one.
+- Keep credit-consuming and write/generate tools out of Cline's `autoApprove` list.
 
 ## Example Workflow
 
@@ -130,10 +174,10 @@ Just talk to your AI assistant naturally:
 **1. Screen a startup**
 > "Run a Sieve screen on Acme Corp at acme.com"
 
-**2. Check progress** (analysis takes 2-5 minutes)
+**2. Check progress**
 > "What's the status of that Sieve analysis?"
 
-**3. Get the full investment memo**
+**3. Get the full diligence results**
 > "Show me the Sieve results for Acme Corp"
 
 **4. Explore the deal**
