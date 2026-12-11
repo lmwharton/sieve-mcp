@@ -232,13 +232,43 @@ Sieve cross-references every pitch deck claim against real-world evidence. When 
 |---|---|---|---|
 | `SIEVE_API_KEY` | Yes | — | Your Sieve API key ([get one free](https://app.sieve.arceusxventures.com/settings)) |
 | `SIEVE_API_URL` | No | `https://api.sieve.arceusxventures.com` | API base URL |
+| `SIEVE_MCP_BEARER_TOKEN` | HTTP only | — | Dedicated bearer token for the MCP HTTP transport. Must be at least 43 characters, generated from at least 32 random bytes, and must not equal `SIEVE_API_KEY`. HTTP refuses to start without it. |
+| `SIEVE_MCP_HTTP_HOST` | No | `127.0.0.1` | HTTP bind address. Keep the loopback default except inside an isolated container or behind an authenticated TLS reverse proxy. |
+| `PORT` | No | `8080` | HTTP listen port. |
+
+## HTTP security model
+
+The default stdio transport communicates only with the local client process and does not use HTTP authentication. HTTP is opt-in, binds to loopback by default, and requires `Authorization: Bearer <SIEVE_MCP_BEARER_TOKEN>` on MCP requests. The HTTP token is a transport credential; it is deliberately separate from the `SIEVE_API_KEY` used for calls to the Sieve API.
+
+### Upgrading to 0.4.0
+
+Version 0.4.0 makes breaking, fail-closed changes to HTTP mode. Existing HTTP and Docker users must set a dedicated `SIEVE_MCP_BEARER_TOKEN`; reusing `SIEVE_API_KEY` is rejected. Direct HTTP runs now bind to `127.0.0.1` unless `SIEVE_MCP_HTTP_HOST` is explicitly set; the supplied Docker image sets it to `0.0.0.0` for container networking, so publish the port only on a trusted interface or behind an authenticated TLS proxy. Unsupported transport arguments now print a concise error and exit with status 2 instead of falling through to stdio. This release requires `fastmcp>=4.1.8,<5`; 4.1.8 is the lowest FastMCP release tested with this package, not a claim that it first introduced the authentication API.
+
+Generate a dedicated token from 32 random bytes and keep it in a secret manager or a local environment file that is excluded from version control:
+
+```bash
+python -c 'import secrets; print(secrets.token_urlsafe(32))'
+```
+
+This bearer-token mode is for one owner and that owner's trusted MCP clients. It has one identity, no per-user authorization, no revocation service, and no safe way to distinguish users sharing the token. **Do not use it as shared-key multi-user hosting.** A hosted or multi-user service requires a separate OAuth/OIDC design with per-user identities, consent, token expiry/revocation, audience validation, TLS, and authorization policy; that hosted OAuth work is outside this package's single-owner HTTP mode.
 
 ## Running with Docker
 
+Create the gitignored `.env` file containing two different credentials:
+
+```dotenv
+SIEVE_API_KEY=your-sieve-api-key
+SIEVE_MCP_BEARER_TOKEN=your-separately-generated-random-token
+```
+
+Then run the container. The image explicitly binds to `0.0.0.0` because container port publishing cannot reach a loopback-only listener; the mandatory bearer verifier still fails closed if the HTTP token is absent or invalid.
+
 ```bash
 docker build -t sieve-mcp .
-docker run -p 8080:8080 -e SIEVE_API_KEY=your-key sieve-mcp
+docker run --rm -p 127.0.0.1:8080:8080 --env-file ./.env sieve-mcp
 ```
+
+Connect to `http://127.0.0.1:8080/mcp` with the dedicated token in the `Authorization` header. Do not publish this single-owner mode on a public interface.
 
 ## Development
 
@@ -250,7 +280,9 @@ pip install -e .
 sieve-mcp
 
 # Run in HTTP mode (for remote/container deployment)
+export SIEVE_MCP_BEARER_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
 sieve-mcp http
+# Configure the client with the value in $SIEVE_MCP_BEARER_TOKEN.
 ```
 
 ## Also Available As

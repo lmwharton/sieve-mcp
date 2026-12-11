@@ -4,7 +4,13 @@ Exposes Sieve's startup screening API as MCP tools for
 Claude, ChatGPT, Cursor, Windsurf, and other AI platforms.
 """
 
+import os
+import secrets
+import sys
+from collections.abc import Sequence
+
 from fastmcp import FastMCP
+from fastmcp.server.auth import AccessToken, TokenVerifier
 
 from sieve_mcp import client
 
@@ -47,6 +53,58 @@ mcp = FastMCP(
         "X = X-Factor (Unique qualities and intangibles)"
     ),
 )
+
+
+_HTTP_TOKEN_ENV = "SIEVE_MCP_BEARER_TOKEN"
+_HTTP_HOST_ENV = "SIEVE_MCP_HTTP_HOST"
+_MIN_BEARER_TOKEN_LENGTH = 43
+
+
+class SingleOwnerBearerVerifier(TokenVerifier):
+    """Validate the dedicated bearer token for a single-owner HTTP server."""
+
+    def __init__(self, token: str) -> None:
+        super().__init__()
+        self._token_bytes = token.encode("ascii")
+
+    async def verify_token(self, token: str) -> AccessToken | None:
+        """Return a fixed single-owner identity only for an exact token match."""
+        if not secrets.compare_digest(token.encode("utf-8"), self._token_bytes):
+            return None
+
+        return AccessToken(
+            token=token,
+            client_id="sieve-mcp-single-owner",
+            scopes=["sieve:mcp"],
+        )
+
+
+def _http_auth_from_env() -> SingleOwnerBearerVerifier:
+    """Build HTTP authentication or fail closed on unsafe configuration."""
+    token = os.environ.get(_HTTP_TOKEN_ENV, "")
+    if not token:
+        raise RuntimeError(
+            f"HTTP transport requires {_HTTP_TOKEN_ENV}; refusing to start without authentication."
+        )
+    if token != token.strip() or any(character.isspace() for character in token):
+        raise RuntimeError(f"{_HTTP_TOKEN_ENV} must not contain whitespace.")
+    if not token.isascii():
+        raise RuntimeError(f"{_HTTP_TOKEN_ENV} must contain only ASCII characters.")
+    if len(token) < _MIN_BEARER_TOKEN_LENGTH:
+        raise RuntimeError(
+            f"{_HTTP_TOKEN_ENV} must be at least {_MIN_BEARER_TOKEN_LENGTH} characters "
+            "(generate it from at least 32 random bytes)."
+        )
+
+    api_key = os.environ.get("SIEVE_API_KEY", "")
+    if api_key and secrets.compare_digest(
+        token.encode("utf-8"), api_key.encode("utf-8")
+    ):
+        raise RuntimeError(
+            f"{_HTTP_TOKEN_ENV} must be independent from SIEVE_API_KEY."
+        )
+
+    return SingleOwnerBearerVerifier(token)
 
 
 @mcp.tool(
@@ -263,22 +321,28 @@ async def sieve_dataroom(deal_id: str) -> dict:
     return await client.dataroom(deal_id)
 
 
-def main():
+def main(argv: Sequence[str] | None = None) -> None:
     """Entry point — supports stdio (default) and HTTP transports."""
-    import sys
-
-    transport = sys.argv[1] if len(sys.argv) > 1 else "stdio"
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    transport = arguments[0] if arguments else "stdio"
 
     if transport == "http":
-        import os
+        mcp.auth = _http_auth_from_env()
+        host = os.environ.get(_HTTP_HOST_ENV, "").strip() or "127.0.0.1"
 
         mcp.run(
             transport="streamable-http",
-            host="0.0.0.0",
+            host=host,
             port=int(os.environ.get("PORT", 8080)),
         )
-    else:
+    elif transport == "stdio":
         mcp.run(transport="stdio")
+    else:
+        print(
+            f"Unsupported transport {transport!r}; expected 'stdio' or 'http'.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
