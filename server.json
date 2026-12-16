@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lmwharton/sieve-mcp",
-  "description": "VC due diligence with data rooms, startup screening, deal search, results, and investment memos.",
+  "description": "Sieve Invest by ArceusX, for investors. Reads a pitch deck, ties each claim to its deck page, scores a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. Quick Screen is a feature inside Sieve Invest.",
   "repository": {
     "url": "https://github.com/lmwharton/sieve-mcp",
     "source": "github"
