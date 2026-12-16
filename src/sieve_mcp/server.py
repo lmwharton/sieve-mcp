@@ -22,6 +22,8 @@ mcp = FastMCP(
         "Quick Screen is a feature inside Sieve Invest. "
         "Sieve reads a pitch deck, shows deck-page references when available, "
         "scores against a 148-scoring-point rubric (68 scored questions), "
+        "checks up to three material claims against outside sources "
+        "(claims it could not check are marked not verified), "
         "and lists questions to ask the founder. "
         "Sieve Raise by ArceusX, for founders, is not live yet.\n\n"
         "WORKFLOW:\n"
@@ -31,7 +33,8 @@ mcp = FastMCP(
         "2. Quick Screen: sieve_screen with deal_id to score what is in the data room\n"
         "3. Poll: sieve_status until the Quick Screen is complete\n"
         "4. Results: sieve_results for the rubric score, deck-page references when available, "
-        "and questions to ask the founder. sieve_memo retrieves or generates a memo when requested.\n\n"
+        "external evidence on up to three material claims, and questions to ask the founder. "
+        "sieve_memo retrieves or generates a memo when requested.\n\n"
         "DISCOVERY:\n"
         "- sieve_deals to search/list deals in the pipeline\n"
         "- sieve_dataroom to see what's in a deal's data room\n"
@@ -122,8 +125,9 @@ async def sieve_screen(
 
     Quick Screen is a feature inside Sieve Invest by ArceusX.
     Sieve reads a pitch deck, shows deck-page references when available,
-    scores against a 148-scoring-point rubric (68 scored questions), and lists
-    questions to ask the founder. Returns an analysis ID.
+    checks up to three material claims against outside sources, scores against
+    a 148-scoring-point rubric (68 scored questions), and lists questions to ask
+    the founder. Returns an analysis ID.
     If the company was previously screened, returns the existing deal
     (set confirm=true to re-screen).
 
@@ -182,8 +186,9 @@ async def sieve_results(deal_id: str, sections: str = "") -> dict:
     """Get the completed Quick Screen for a deal.
 
     Includes the score on a 148-scoring-point rubric (68 scored questions).
-    Shows deck-page references when available. Also includes questions to ask
-    the founder, and any meeting suggestion the API returned.
+    Shows deck-page references when available. Also includes external evidence
+    on up to three material claims, questions to ask the founder, and any
+    meeting suggestion the API returned.
 
     Args:
         deal_id: The deal ID returned by sieve_screen.

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "sieve-mcp"
 version = "0.4.0"
-description = "Sieve Invest by ArceusX, for investors. Reads a pitch deck, shows deck-page references when available, scores a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder."
+description = "Sieve Invest by ArceusX, for investors. Reads a pitch deck, shows deck-page references when available, checks up to three material claims against outside sources, scores a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder."
 requires-python = ">=3.10"
 dependencies = ["fastmcp>=4.1.8,<5", "httpx>=0.27", "posthog>=3.0"]
 readme = "README.md"
