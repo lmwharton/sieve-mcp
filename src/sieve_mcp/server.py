@@ -16,7 +16,7 @@ from fastmcp.server.auth import AccessToken, TokenVerifier
 from sieve_mcp import client
 
 mcp = FastMCP(
-    "Sieve Invest by ArceusX",
+    "Sieve AI Due Diligence",
     instructions=(
         "Sieve Invest by ArceusX, for investors. Sieve is the shared brand. "
         "Quick Screen is a feature inside Sieve Invest. "

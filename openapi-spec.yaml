@@ -314,11 +314,11 @@ paths:
   /analysis/{analysis_id}/summary:
     get:
       operationId: getAnalysisSummary
-      summary: "Get a completed Quick Screen"
+      summary: "Get a completed Quick Screen summary"
       description: >
-        Returns the completed Quick Screen, including the score on a 148-scoring-point rubric
-        (68 scored questions), deck-page references when available, questions to ask the founder,
-        and any meeting suggestion the API includes. Only available after status is complete.
+        Returns the completed Quick Screen summary: the score on a 148-scoring-point rubric
+        (68 scored questions), any meeting suggestion, the executive summary, IMPACT-X profile,
+        strengths, and concerns. Only available after status is complete.
       parameters:
         - name: analysis_id
           in: path
