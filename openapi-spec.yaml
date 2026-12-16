@@ -4,8 +4,8 @@ info:
   version: "1.0.0"
   description: >
     Sieve Invest by ArceusX, for investors. Quick Screen is a feature inside Sieve Invest.
-    Sieve reads a pitch deck, shows deck-page references when available,
-    scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder.
+    Sieve reads a pitch deck and scores it against a 148-scoring-point rubric (68 scored questions).
+    These endpoints start a Quick Screen, report its progress, return the completed summary, and report usage.
     Sieve Raise by ArceusX, for founders, is not live yet.
 
 servers:
