@@ -11,7 +11,7 @@
 
 **Sieve Invest by ArceusX, for investors.** Sieve is the shared brand. Quick Screen is a feature inside Sieve Invest.
 
-Sieve reads a pitch deck, ties each claim it finds to the deck page it came from, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder.
+Sieve reads a pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder.
 
 This package is headless. Its text and logo include no founder name or face.
 
@@ -22,7 +22,7 @@ Sieve Raise by ArceusX, for founders, is not live yet. This package does not inc
 ### What a Quick Screen does
 
 - Reads a pitch deck.
-- Ties each claim it finds to the deck page it came from.
+- Shows deck-page references when available.
 - Scores against a 148-scoring-point rubric (68 scored questions).
 - Lists questions to ask the founder.
 
@@ -126,7 +126,7 @@ For a no-credit connection smoke test, ask Cline:
 | `sieve_dataroom` | List the documents and processing state in a deal's data room | Read-only |
 | `sieve_screen` | Start a Quick Screen, a feature inside Sieve Invest, for a deal or company | Consumes one monthly screen credit when a new analysis starts |
 | `sieve_status` | Poll Quick Screen progress and current scores | Read-only |
-| `sieve_results` | Get a completed Quick Screen: rubric score, deck-page claim ties, and questions to ask the founder | Read-only |
+| `sieve_results` | Get a completed Quick Screen: rubric score, deck-page references when available, and questions to ask the founder | Read-only |
 | `sieve_deals` | List or search deals in the pipeline | Read-only |
 | `sieve_memo` | Retrieve an existing memo, or generate one with `generate=true` | Read-only by default; `generate=true` creates a new memo |
 | `sieve_usage` | Check tier, monthly screen usage, and allowance | Read-only; no screen credit consumed |
@@ -153,7 +153,7 @@ Illustrative label: Cedar Lattice. Cedar Lattice is not a real company. These ex
 
 **3. Read the results**
 
-> "Show the Cedar Lattice Quick Screen: the rubric score, the deck page for each claim, and questions to ask the founder."
+> "Show the Cedar Lattice Quick Screen: the rubric score, deck-page references when available, and questions to ask the founder."
 
 **4. Memo and account usage**
 
@@ -161,7 +161,7 @@ Illustrative label: Cedar Lattice. Cedar Lattice is not a real company. These ex
 >
 > "How many screens are left on this account?"
 
-Sieve reads the pitch deck, ties each claim it finds to the deck page it came from, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder.
+Sieve reads the pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder.
 
 ## Environment Variables
 

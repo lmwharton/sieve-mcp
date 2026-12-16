@@ -20,7 +20,7 @@ mcp = FastMCP(
     instructions=(
         "Sieve Invest by ArceusX, for investors. Sieve is the shared brand. "
         "Quick Screen is a feature inside Sieve Invest. "
-        "Sieve reads a pitch deck, ties each claim it finds to the deck page it came from, "
+        "Sieve reads a pitch deck, shows deck-page references when available, "
         "scores against a 148-scoring-point rubric (68 scored questions), "
         "and lists questions to ask the founder. "
         "Sieve Raise by ArceusX, for founders, is not live yet.\n\n"
@@ -30,15 +30,15 @@ mcp = FastMCP(
         "   - Add more documents with deal_id from the response\n"
         "2. Quick Screen: sieve_screen with deal_id to score what is in the data room\n"
         "3. Poll: sieve_status until the Quick Screen is complete\n"
-        "4. Results: sieve_results for the rubric score, deck-page claim ties, and questions "
-        "to ask the founder. sieve_memo retrieves or generates a memo when requested.\n\n"
+        "4. Results: sieve_results for the rubric score, deck-page references when available, "
+        "and questions to ask the founder. sieve_memo retrieves or generates a memo when requested.\n\n"
         "DISCOVERY:\n"
         "- sieve_deals to search/list deals in the pipeline\n"
         "- sieve_dataroom to see what's in a deal's data room\n"
         "- sieve_usage to check the account allowance\n\n"
         "INTERPRETING RESULTS:\n"
         "- The score uses a 148-scoring-point rubric (68 scored questions).\n"
-        "- Each claim is tied to the deck page it came from.\n"
+        "- Shows deck-page references when available.\n"
         "- Questions to ask the founder are listed when the screen includes them.\n"
         "- The API may include a meeting suggestion labeled Take Meeting, Pass, or Need More Info.\n"
         "- Status may name these IMPACT-X groups: Innovators, Market, Product, Advantage, "
@@ -121,7 +121,7 @@ async def sieve_screen(
     """Start a Quick Screen on a startup.
 
     Quick Screen is a feature inside Sieve Invest by ArceusX.
-    Sieve reads a pitch deck, ties each claim it finds to the deck page it came from,
+    Sieve reads a pitch deck, shows deck-page references when available,
     scores against a 148-scoring-point rubric (68 scored questions), and lists
     questions to ask the founder. Returns an analysis ID.
     If the company was previously screened, returns the existing deal
@@ -181,9 +181,9 @@ async def sieve_status(deal_id: str) -> dict:
 async def sieve_results(deal_id: str, sections: str = "") -> dict:
     """Get the completed Quick Screen for a deal.
 
-    Includes the score on a 148-scoring-point rubric (68 scored questions),
-    the deck page each claim came from when that source is present, questions
-    to ask the founder, and any meeting suggestion the API returned.
+    Includes the score on a 148-scoring-point rubric (68 scored questions).
+    Shows deck-page references when available. Also includes questions to ask
+    the founder, and any meeting suggestion the API returned.
 
     Args:
         deal_id: The deal ID returned by sieve_screen.
