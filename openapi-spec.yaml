@@ -1,11 +1,12 @@
 openapi: "3.1.0"
 info:
-  title: Sieve IMPACT-X API
+  title: Sieve Invest Quick Screen API
   version: "1.0.0"
   description: >
-    AI-powered startup due diligence by Sieve.
-    Screen startups across 7 IMPACT-X dimensions (Innovators, Market, Product, Advantage, Commerce, Traction, X-Factor)
-    and get quantified scores with meeting recommendations.
+    Sieve Invest by ArceusX, for investors. Quick Screen is a feature inside Sieve Invest.
+    Sieve reads a pitch deck and scores it against a 148-scoring-point rubric (68 scored questions).
+    These endpoints start a Quick Screen, report its progress, return the completed summary, and report usage.
+    Sieve Raise by ArceusX, for founders, is not live yet.
 
 servers:
   - url: https://api.sieve.arceusxventures.com/api/v1/public
@@ -56,7 +57,7 @@ components:
           description: "Human-readable status message"
         estimated_time_seconds:
           type: integer
-          description: "Estimated completion time in seconds"
+          description: "API field for an estimated duration in seconds. This description states no completion-time promise."
       required:
         - analysis_id
         - status
@@ -80,7 +81,7 @@ components:
           description: "Maximum possible score for this dimension"
         duration_seconds:
           type: number
-          description: "Seconds taken to analyze this dimension (only during live analysis)"
+          description: "Seconds the API reports for this group while the screen is still running"
       required:
         - name
         - label
@@ -156,14 +157,14 @@ components:
           description: "Name of the screened company"
         sieve_score:
           type: object
-          description: "Score breakdown with total (0-140) and per-dimension scores (each 0-20)"
+          description: "Score on a 148-scoring-point rubric (68 scored questions), including any per-group breakdown the API returns"
         meeting_decision:
-          description: "Take Meeting, Pass, or Need More Info with reasoning"
+          description: "Meeting suggestion: YES, MAYBE or NO, with a confidence level and reasoning"
         executive_summary:
           description: "AI-generated executive summary of the analysis"
         impact_x:
           type: object
-          description: "IMPACT-X founder/company profile assessment"
+          description: "IMPACT-X profile returned by the API"
         key_strengths:
           type: array
           items:
@@ -187,14 +188,14 @@ components:
       properties:
         tier:
           type: string
-          description: "API tier (free, pro)"
+          description: "Account tier string returned by the API"
         screens_used_this_month:
           type: integer
           description: "Number of screens used in the current billing period"
         screens_limit:
           type: integer
           nullable: true
-          description: "Monthly screen limit. null means unlimited (pro tier)"
+          description: "Monthly screen allowance returned by the API. null means no numeric limit was included."
         period_start:
           type: string
           format: date-time
@@ -242,11 +243,12 @@ paths:
   /screen:
     post:
       operationId: runScreen
-      summary: "Run a Sieve Quick Screen on a startup"
+      summary: "Start a Quick Screen inside Sieve Invest"
       description: >
-        Creates a deal, optionally stores pitch deck text, and starts the Quick Screen analysis.
-        Returns an analysis_id to poll for status and results. Takes 2-3 minutes to complete.
-        Rate limited per API key tier (free: 5/month, pro: unlimited).
+        Creates a deal, optionally stores pitch deck text, and starts a Quick Screen.
+        Quick Screen is a feature inside Sieve Invest by ArceusX.
+        Returns an analysis_id to poll for status and results.
+        The endpoint can return a rate-limit error when the key's allowance is exhausted.
       requestBody:
         required: true
         content:
@@ -276,11 +278,11 @@ paths:
   /analysis/{analysis_id}/status:
     get:
       operationId: getAnalysisStatus
-      summary: "Check analysis progress with per-dimension scores"
+      summary: "Check Quick Screen progress"
       description: >
-        Returns real-time progress including which dimensions have completed,
-        their individual scores, and which are still in progress.
-        Poll this endpoint every 15-30 seconds until status is 'complete'.
+        Returns progress, including which groups have completed,
+        their scores, and which are still in progress.
+        Poll this endpoint until status is complete.
       parameters:
         - name: analysis_id
           in: path
@@ -312,11 +314,11 @@ paths:
   /analysis/{analysis_id}/summary:
     get:
       operationId: getAnalysisSummary
-      summary: "Get the full Sieve Score results for a completed analysis"
+      summary: "Get a completed Quick Screen summary"
       description: >
-        Returns the complete analysis results including the Sieve Score (0-140),
-        meeting decision (Take Meeting / Pass / Need More Info), executive summary,
-        IMPACT-X profile, key strengths, and key concerns. Only available after status is 'complete'.
+        Returns the completed Quick Screen summary: the score on a 148-scoring-point rubric
+        (68 scored questions), any meeting suggestion, the executive summary, IMPACT-X profile,
+        strengths, and concerns. Only available after status is complete.
       parameters:
         - name: analysis_id
           in: path
@@ -348,10 +350,10 @@ paths:
   /usage:
     get:
       operationId: getUsage
-      summary: "Check API usage for the current billing month"
+      summary: "Check API usage for the current period"
       description: >
-        Returns the number of screens used this month, the monthly limit for your tier,
-        and the current billing period dates. Use this to check remaining quota before running screens.
+        Returns the number of screens used in the current period, the monthly allowance,
+        and the current period dates.
       responses:
         "200":
           description: "Current month API usage"

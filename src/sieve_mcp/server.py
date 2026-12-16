@@ -1,7 +1,8 @@
-"""Sieve AI Due Diligence - MCP Server.
+"""Sieve Invest by ArceusX MCP server.
 
-Exposes Sieve's startup screening API as MCP tools for
-Claude, ChatGPT, Cursor, Windsurf, and other AI platforms.
+Exposes Sieve Invest Quick Screen tools to MCP clients.
+Quick Screen is a feature inside Sieve Invest.
+Sieve Raise by ArceusX is not live yet.
 """
 
 import os
@@ -17,40 +18,38 @@ from sieve_mcp import client
 mcp = FastMCP(
     "Sieve AI Due Diligence",
     instructions=(
-        "Sieve is an AI-powered startup due diligence platform. "
-        "It scores startups across 7 IMPACT-X dimensions (each 0-20, total 0-140) "
-        "and returns a Take Meeting / Pass / Need More Info recommendation.\n\n"
+        "Sieve Invest by ArceusX, for investors. Sieve is the shared brand. "
+        "Quick Screen is a feature inside Sieve Invest. "
+        "Sieve reads a pitch deck, shows deck-page references when available, "
+        "scores against a 148-scoring-point rubric (68 scored questions), "
+        "checks up to three material claims against outside sources "
+        "(claims it could not check are marked not verified), "
+        "and lists questions to ask the founder. "
+        "Sieve Raise by ArceusX, for founders, is not live yet.\n\n"
         "WORKFLOW:\n"
         "1. Add documents: sieve_dataroom_add with company_name + file/text/url\n"
         "   - Creates the deal automatically on first add\n"
         "   - Add more documents with deal_id from the response\n"
-        "2. Screen: sieve_screen with deal_id to analyze everything in the data room\n"
-        "3. Poll: sieve_status every 15-30 seconds until complete\n"
-        "4. Results: sieve_results for full diligence, sieve_memo for investment memo\n\n"
+        "2. Quick Screen: sieve_screen with deal_id to score what is in the data room\n"
+        "3. Poll: sieve_status until the Quick Screen is complete\n"
+        "4. Results: sieve_results for the rubric score, deck-page references when available, "
+        "external evidence on up to three material claims, and questions to ask the founder. "
+        "sieve_memo retrieves or generates a memo when requested.\n\n"
         "DISCOVERY:\n"
         "- sieve_deals to search/list deals in the pipeline\n"
         "- sieve_dataroom to see what's in a deal's data room\n"
-        "- sieve_usage to check account and quota\n\n"
+        "- sieve_usage to check the account allowance\n\n"
         "INTERPRETING RESULTS:\n"
-        "- Sieve Score 100+: Exceptional, strong across most dimensions\n"
-        "- Sieve Score 70-99: Promising, worth deeper investigation\n"
-        "- Sieve Score below 70: Significant concerns in multiple areas\n"
-        "- 'Take Meeting': Strong signals, recommend pursuing\n"
-        "- 'Pass': Significant red flags identified\n"
-        "- 'Need More Info': Evidence gaps — provide more context (pitch deck, description) and re-screen\n\n"
+        "- The score uses a 148-scoring-point rubric (68 scored questions).\n"
+        "- Shows deck-page references when available.\n"
+        "- Questions to ask the founder are listed when the screen includes them.\n"
+        "- Results may include a meeting suggestion: YES, MAYBE or NO, with a confidence level and reasoning.\n"
+        "- Status may name these IMPACT-X groups: Innovators, Market, Product, Advantage, "
+        "Commerce, Traction, and X-Factor. They belong to the same rubric.\n\n"
         "ERROR HANDLING:\n"
-        "- If sieve_screen returns a rate limit error: call sieve_usage to check quota, "
-        "suggest the user upgrade at https://app.sieve.arceusxventures.com/settings\n"
-        "- If sieve_status returns 'failed': the analysis encountered an error, suggest re-screening\n"
-        "- If sieve_results returns 404: analysis not yet complete, continue polling sieve_status\n\n"
-        "IMPACT-X DIMENSIONS:\n"
-        "I = Innovators (Team quality and experience)\n"
-        "M = Market (Opportunity size and timing)\n"
-        "P = Product (Solution strength and differentiation)\n"
-        "A = Advantage (Competitive moat and defensibility)\n"
-        "C = Commerce (Business model and unit economics)\n"
-        "T = Traction (Growth metrics and validation)\n"
-        "X = X-Factor (Unique qualities and intangibles)"
+        "- If sieve_screen returns a rate limit error: call sieve_usage to read the remaining allowance.\n"
+        "- If sieve_status returns 'failed': the screen encountered an error; the user can start another screen.\n"
+        "- If sieve_results returns 404: the screen is not complete yet; keep polling sieve_status."
     ),
 )
 
@@ -122,12 +121,15 @@ async def sieve_screen(
     description: str = "",
     confirm: bool = False,
 ) -> dict:
-    """Run a Sieve IMPACT-X Quick Screen on a startup.
+    """Start a Quick Screen on a startup.
 
-    Analyzes the company across 7 dimensions (Innovators, Market, Product,
-    Advantage, Commerce, Traction, X-Factor) and returns an analysis ID.
-    Takes 2-5 minutes to complete. Upserts -- if the company was previously
-    screened, returns the existing deal (set confirm=true to re-screen).
+    Quick Screen is a feature inside Sieve Invest by ArceusX.
+    Sieve reads a pitch deck, shows deck-page references when available,
+    checks up to three material claims against outside sources, scores against
+    a 148-scoring-point rubric (68 scored questions), and lists questions to ask
+    the founder. Returns an analysis ID.
+    If the company was previously screened, returns the existing deal
+    (set confirm=true to re-screen).
 
     Two ways to use:
     - v3 (recommended): First add documents with sieve_dataroom_add, then
@@ -161,10 +163,11 @@ async def sieve_screen(
     }
 )
 async def sieve_status(deal_id: str) -> dict:
-    """Check the progress of a Sieve analysis.
+    """Check the progress of a Quick Screen.
 
-    Returns which IMPACT-X dimensions are complete with their scores,
-    overall progress percentage, and current phase.
+    Returns which IMPACT-X groups are complete, their scores within the
+    148-scoring-point rubric (68 scored questions), overall progress percentage,
+    and current phase.
 
     Args:
         deal_id: The deal ID returned by sieve_screen.
@@ -180,15 +183,17 @@ async def sieve_status(deal_id: str) -> dict:
     }
 )
 async def sieve_results(deal_id: str, sections: str = "") -> dict:
-    """Get the full results of a completed Sieve analysis.
+    """Get the completed Quick Screen for a deal.
 
-    Returns the Sieve Score (0-140), meeting decision (Take Meeting/Pass/
-    Need More Info), executive summary, key strengths, and key concerns.
+    Includes the score on a 148-scoring-point rubric (68 scored questions).
+    Shows deck-page references when available. Also includes external evidence
+    on up to three material claims, questions to ask the founder, and any
+    meeting suggestion the API returned.
 
     Args:
         deal_id: The deal ID returned by sieve_screen.
         sections: Comma-separated filter (e.g. 'summary,strengths,concerns').
-                  Options: summary, profiles, findings, questions, strengths, concerns.
+                  Options: summary, profiles, findings, questions, strengths, concerns, external_evidence.
                   Empty returns everything. Score and decision are always included.
     """
     return await client.results(deal_id, sections=sections)
@@ -240,8 +245,8 @@ async def sieve_memo(deal_id: str, generate: bool = False, memo_type: str = "int
     """Get or generate an investment memo for a deal.
 
     If generate=false (default), retrieves the existing memo.
-    If generate=true, creates a new memo (~15-30 seconds).
-    Requires a completed screen.
+    If generate=true, creates a new memo.
+    Requires a completed Quick Screen.
 
     Args:
         deal_id: The deal ID (from sieve_deals or sieve_screen).
@@ -270,9 +275,9 @@ async def sieve_dataroom_add(
 ) -> dict:
     """Add a document to a deal's data room. Creates the deal if needed.
 
-    This is the primary way to get documents into Sieve for screening.
-    Upload a pitch deck, financials, or any document -- then call sieve_screen
-    to analyze everything in the data room.
+    This is the primary way to get documents into Sieve Invest for a Quick Screen.
+    Upload a pitch deck or any other document, then call sieve_screen
+    to score what is in the data room.
 
     Provide company_name to create a new deal (or find existing),
     or deal_id to add to an existing deal.
