@@ -159,7 +159,7 @@ components:
           type: object
           description: "Score on a 148-scoring-point rubric (68 scored questions), including any per-group breakdown the API returns"
         meeting_decision:
-          description: "Take Meeting, Pass, or Need More Info with reasoning"
+          description: "Meeting suggestion: YES, MAYBE or NO, with a confidence level and reasoning"
         executive_summary:
           description: "AI-generated executive summary of the analysis"
         impact_x:

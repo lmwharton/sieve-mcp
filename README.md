@@ -23,6 +23,7 @@ Sieve Raise by ArceusX, for founders, is not live yet. This package does not inc
 
 - Reads a pitch deck.
 - Shows deck-page references when available.
+- Runs up to three web searches per screen on up to three material deck claims. A claim it cannot check is marked "not verified", with the gap named. `sieve_results` returns this as the `external_evidence` section.
 - Scores against a 148-scoring-point rubric (68 scored questions).
 - Lists questions to ask the founder.
 

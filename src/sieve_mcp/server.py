@@ -40,7 +40,7 @@ mcp = FastMCP(
         "- The score uses a 148-scoring-point rubric (68 scored questions).\n"
         "- Shows deck-page references when available.\n"
         "- Questions to ask the founder are listed when the screen includes them.\n"
-        "- The API may include a meeting suggestion labeled Take Meeting, Pass, or Need More Info.\n"
+        "- Results may include a meeting suggestion: YES, MAYBE or NO, with a confidence level and reasoning.\n"
         "- Status may name these IMPACT-X groups: Innovators, Market, Product, Advantage, "
         "Commerce, Traction, and X-Factor. They belong to the same rubric.\n\n"
         "ERROR HANDLING:\n"
@@ -188,7 +188,7 @@ async def sieve_results(deal_id: str, sections: str = "") -> dict:
     Args:
         deal_id: The deal ID returned by sieve_screen.
         sections: Comma-separated filter (e.g. 'summary,strengths,concerns').
-                  Options: summary, profiles, findings, questions, strengths, concerns.
+                  Options: summary, profiles, findings, questions, strengths, concerns, external_evidence.
                   Empty returns everything. Score and decision are always included.
     """
     return await client.results(deal_id, sections=sections)
