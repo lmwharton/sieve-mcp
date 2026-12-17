@@ -5,6 +5,7 @@ info:
   description: >
     Sieve Invest by ArceusX, for investors. Screen is a feature inside Sieve Invest.
     Sieve reads a pitch deck and scores it against a 148-scoring-point rubric (68 scored questions).
+    Screen checks up to three material claims against outside sources, one web search each; a claim it can't check stays not verified.
     These endpoints start a Screen, report its progress, return the completed summary, and report usage.
     Sieve Raise by ArceusX, for founders, is not live yet.
 

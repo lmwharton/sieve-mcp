@@ -11,7 +11,7 @@
 
 **Sieve Invest by ArceusX, for investors.** Sieve is the shared brand. Screen is a feature inside Sieve Invest.
 
-Sieve reads a pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. When outside research is enabled, Sieve can check up to three material claims against outside sources. Claims it could not check are marked not verified.
+Sieve reads a pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. Screen checks up to three material claims against outside sources, one web search each; a claim it can't check stays not verified.
 
 This package is headless. Its text and logo include no founder name or face.
 
@@ -23,7 +23,7 @@ Sieve Raise by ArceusX, for founders, is not live yet. This package does not inc
 
 - Reads a pitch deck.
 - Shows deck-page references when available.
-- When outside research is enabled, Sieve can run up to three web searches per screen on up to three material deck claims. A claim it cannot check is marked "not verified", with the gap named. `sieve_results` returns this as the `external_evidence` section.
+- Checks up to three material deck claims against outside sources, one web search each, so up to three web searches per screen. On by default; MCP clients have no setting for it. A claim it can't check stays "not verified", with the gap named. `sieve_results` returns this as the `external_evidence` section.
 - Scores against a 148-scoring-point rubric (68 scored questions).
 - Lists questions to ask the founder.
 
@@ -164,7 +164,7 @@ Illustrative label: Cedar Lattice. Cedar Lattice is not a real company. These ex
 >
 > "How many screens are left on this account?"
 
-Sieve reads the pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. When outside research is enabled, Sieve can check up to three material claims against outside sources.
+Sieve reads the pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. Screen checks up to three material claims against outside sources, one web search each; a claim it can't check stays not verified.
 
 ## Environment Variables
 
