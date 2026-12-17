@@ -11,7 +11,7 @@ dependencies = ["fastmcp>=4.1.8,<5", "httpx>=0.27", "posthog>=3.0"]
 readme = "README.md"
 license = "MIT"
 authors = [{name = "ArceusX", email = "hello@arceusxventures.com"}]
-keywords = ["mcp", "ai", "pitch-deck", "quick-screen", "startup", "vc", "venture-capital", "sieve"]
+keywords = ["mcp", "ai", "pitch-deck", "screen", "startup", "vc", "venture-capital", "sieve"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Topic :: Office/Business :: Financial :: Investment",

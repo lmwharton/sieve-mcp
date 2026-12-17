@@ -1,7 +1,7 @@
 """Sieve Invest by ArceusX MCP server.
 
-Exposes Sieve Invest Quick Screen tools to MCP clients.
-Quick Screen is a feature inside Sieve Invest.
+Exposes Sieve Invest Screen tools to MCP clients.
+Screen is a feature inside Sieve Invest.
 Sieve Raise by ArceusX is not live yet.
 """
 
@@ -19,7 +19,7 @@ mcp = FastMCP(
     "Sieve AI Due Diligence",
     instructions=(
         "Sieve Invest by ArceusX, for investors. Sieve is the shared brand. "
-        "Quick Screen is a feature inside Sieve Invest. "
+        "Screen is a feature inside Sieve Invest. "
         "Sieve reads a pitch deck, shows deck-page references when available, "
         "scores against a 148-scoring-point rubric (68 scored questions), "
         "and lists questions to ask the founder. "
@@ -30,8 +30,8 @@ mcp = FastMCP(
         "1. Add documents: sieve_dataroom_add with company_name + file/text/url\n"
         "   - Creates the deal automatically on first add\n"
         "   - Add more documents with deal_id from the response\n"
-        "2. Quick Screen: sieve_screen with deal_id to score what is in the data room\n"
-        "3. Poll: sieve_status until the Quick Screen is complete\n"
+        "2. Screen: sieve_screen with deal_id to score what is in the data room\n"
+        "3. Poll: sieve_status until the Screen is complete\n"
         "4. Results: sieve_results for the rubric score, deck-page references when available, "
         "questions to ask the founder, and external evidence when available. "
         "sieve_memo retrieves or generates a memo when requested.\n\n"
@@ -121,9 +121,9 @@ async def sieve_screen(
     description: str = "",
     confirm: bool = False,
 ) -> dict:
-    """Start a Quick Screen on a startup.
+    """Start a Screen on a startup.
 
-    Quick Screen is a feature inside Sieve Invest by ArceusX.
+    Screen is a feature inside Sieve Invest by ArceusX.
     Sieve reads a pitch deck, shows deck-page references when available,
     scores against a 148-scoring-point rubric (68 scored questions), and lists
     questions to ask the founder. When outside research is enabled, Sieve can
@@ -163,7 +163,7 @@ async def sieve_screen(
     }
 )
 async def sieve_status(deal_id: str) -> dict:
-    """Check the progress of a Quick Screen.
+    """Check the progress of a Screen.
 
     Returns which IMPACT-X groups are complete, their scores within the
     148-scoring-point rubric (68 scored questions), overall progress percentage,
@@ -183,7 +183,7 @@ async def sieve_status(deal_id: str) -> dict:
     }
 )
 async def sieve_results(deal_id: str, sections: str = "") -> dict:
-    """Get the completed Quick Screen for a deal.
+    """Get the completed Screen for a deal.
 
     Includes the score on a 148-scoring-point rubric (68 scored questions).
     Shows deck-page references when available, questions to ask the founder,
@@ -246,7 +246,7 @@ async def sieve_memo(deal_id: str, generate: bool = False, memo_type: str = "int
 
     If generate=false (default), retrieves the existing memo.
     If generate=true, creates a new memo.
-    Requires a completed Quick Screen.
+    Requires a completed Screen.
 
     Args:
         deal_id: The deal ID (from sieve_deals or sieve_screen).
@@ -275,7 +275,7 @@ async def sieve_dataroom_add(
 ) -> dict:
     """Add a document to a deal's data room. Creates the deal if needed.
 
-    This is the primary way to get documents into Sieve Invest for a Quick Screen.
+    This is the primary way to get documents into Sieve Invest for a Screen.
     Upload a pitch deck or any other document, then call sieve_screen
     to score what is in the data room.
 

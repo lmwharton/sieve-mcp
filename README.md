@@ -9,17 +9,17 @@
 
 # Sieve MCP Server
 
-**Sieve Invest by ArceusX, for investors.** Sieve is the shared brand. Quick Screen is a feature inside Sieve Invest.
+**Sieve Invest by ArceusX, for investors.** Sieve is the shared brand. Screen is a feature inside Sieve Invest.
 
 Sieve reads a pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. When outside research is enabled, Sieve can check up to three material claims against outside sources. Claims it could not check are marked not verified.
 
 This package is headless. Its text and logo include no founder name or face.
 
-This server gives authenticated MCP clients access to the Sieve Invest account for your API key. You can read deals, data rooms, completed Quick Screen results, memos, and usage. A new screen, or a re-screen, starts only when you request it.
+This server gives authenticated MCP clients access to the Sieve Invest account for your API key. You can read deals, data rooms, completed Screen results, memos, and usage. A new screen, or a re-screen, starts only when you request it.
 
 Sieve Raise by ArceusX, for founders, is not live yet. This package does not include Sieve Raise.
 
-### What a Quick Screen does
+### What a Screen does
 
 - Reads a pitch deck.
 - Shows deck-page references when available.
@@ -117,7 +117,7 @@ For a no-credit connection smoke test, ask Cline:
 
 > Call `sieve_usage` and report my tier and remaining screen allowance. Do not start a screen.
 
-`sieve_usage` only reads account usage; it does not consume a screen credit. Confirm that all eight tools below appear before starting a Quick Screen.
+`sieve_usage` only reads account usage; it does not consume a screen credit. Confirm that all eight tools below appear before starting a Screen.
 
 ## Available Tools
 
@@ -125,9 +125,9 @@ For a no-credit connection smoke test, ask Cline:
 |---|---|---|
 | `sieve_dataroom_add` | Add a file, text, or URL to a deal's data room; creates the deal when needed | Writes account data; does not start a screen |
 | `sieve_dataroom` | List the documents and processing state in a deal's data room | Read-only |
-| `sieve_screen` | Start a Quick Screen, a feature inside Sieve Invest, for a deal or company | Consumes one monthly screen credit when a new analysis starts |
-| `sieve_status` | Poll Quick Screen progress and current scores | Read-only |
-| `sieve_results` | Get a completed Quick Screen: rubric score, deck-page references when available, questions to ask the founder, and external evidence when available | Read-only |
+| `sieve_screen` | Start a Screen, a feature inside Sieve Invest, for a deal or company | Consumes one monthly screen credit when a new analysis starts |
+| `sieve_status` | Poll Screen progress and current scores | Read-only |
+| `sieve_results` | Get a completed Screen: rubric score, deck-page references when available, questions to ask the founder, and external evidence when available | Read-only |
 | `sieve_deals` | List or search deals in the pipeline | Read-only |
 | `sieve_memo` | Retrieve an existing memo, or generate one with `generate=true` | Read-only by default; `generate=true` creates a new memo |
 | `sieve_usage` | Check tier, monthly screen usage, and allowance | Read-only; no screen credit consumed |
@@ -144,17 +144,17 @@ For a no-credit connection smoke test, ask Cline:
 
 Illustrative label: Cedar Lattice. Cedar Lattice is not a real company. These examples show no founder name or face.
 
-**1. Start a Quick Screen**
+**1. Start a Screen**
 
-> "Run a Quick Screen on Cedar Lattice. Pitch deck text: [paste]."
+> "Run a Screen on Cedar Lattice. Pitch deck text: [paste]."
 
 **2. Check progress**
 
-> "What's the status of that Quick Screen?"
+> "What's the status of that Screen?"
 
 **3. Read the results**
 
-> "Show the Cedar Lattice Quick Screen: the rubric score, deck-page references when available, and questions to ask the founder."
+> "Show the Cedar Lattice Screen: the rubric score, deck-page references when available, and questions to ask the founder."
 
 **4. Memo and account usage**
 
