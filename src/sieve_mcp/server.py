@@ -23,8 +23,8 @@ mcp = FastMCP(
         "Sieve reads a pitch deck, shows deck-page references when available, "
         "scores against a 148-scoring-point rubric (68 scored questions), "
         "and lists questions to ask the founder. "
-        "When outside research is enabled, Sieve can check up to three material "
-        "claims against outside sources. Claims it could not check are marked not verified. "
+        "Screen checks up to three material claims against outside sources, "
+        "one web search each; a claim it can't check stays not verified. "
         "Sieve Raise by ArceusX, for founders, is not live yet.\n\n"
         "WORKFLOW:\n"
         "1. Add documents: sieve_dataroom_add with company_name + file/text/url\n"
@@ -126,8 +126,9 @@ async def sieve_screen(
     Screen is a feature inside Sieve Invest by ArceusX.
     Sieve reads a pitch deck, shows deck-page references when available,
     scores against a 148-scoring-point rubric (68 scored questions), and lists
-    questions to ask the founder. When outside research is enabled, Sieve can
-    check up to three material claims against outside sources. Returns an analysis ID.
+    questions to ask the founder. Screen checks up to three material claims
+    against outside sources, one web search each; a claim it can't check stays
+    not verified. Returns an analysis ID.
     If the company was previously screened, returns the existing deal
     (set confirm=true to re-screen).
 

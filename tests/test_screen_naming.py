@@ -99,19 +99,23 @@ class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("deck-page references when available", text)
             self.assertIn("148-scoring-point rubric (68 scored questions)", text)
             self.assertIn(
-                "When outside research is enabled, Sieve can check up to three "
-                "material claims against outside sources.",
+                "Screen checks up to three material claims against outside sources, "
+                "one web search each; a claim it can't check stays not verified.",
                 text,
             )
+            self.assertNotIn("outside research is enabled", text)
 
         self.assertIn('"screen"', pyproject)
         self.assertIn("Screen is a feature inside Sieve Invest.", readme)
         self.assertIn("`external_evidence`", readme)
+        self.assertIn("one web search each, so up to three web searches per screen", readme)
+        self.assertIn("On by default; MCP clients have no setting for it.", readme)
         self.assertIn(
-            "up to three web searches per screen on up to three material deck claims",
-            readme,
+            "Screen checks up to three material claims against outside sources, "
+            "one web search each; a claim it can't check stays not verified.",
+            openapi,
         )
-        self.assertIn("Claims it could not check are marked not verified.", readme)
+        self.assertIn("one web search each", server.sieve_screen.__doc__ or "")
         self.assertIn("YES, MAYBE or NO", instructions)
         self.assertIn("external evidence when available", instructions)
         self.assertIn("external_evidence", server.sieve_results.__doc__ or "")
