@@ -118,7 +118,7 @@ async def screen(
     description: str = "",
     confirm: bool = False,
 ) -> dict[str, Any]:
-    """Start a Quick Screen analysis (upserts — rescreens if deal exists)."""
+    """Start a Screen analysis (upserts — rescreens if deal exists)."""
     body: dict[str, Any] = {}
     if company_name:
         body["company_name"] = company_name

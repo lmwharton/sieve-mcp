@@ -1,11 +1,11 @@
 openapi: "3.1.0"
 info:
-  title: Sieve Invest Quick Screen API
+  title: Sieve Invest Screen API
   version: "1.0.0"
   description: >
-    Sieve Invest by ArceusX, for investors. Quick Screen is a feature inside Sieve Invest.
+    Sieve Invest by ArceusX, for investors. Screen is a feature inside Sieve Invest.
     Sieve reads a pitch deck and scores it against a 148-scoring-point rubric (68 scored questions).
-    These endpoints start a Quick Screen, report its progress, return the completed summary, and report usage.
+    These endpoints start a Screen, report its progress, return the completed summary, and report usage.
     Sieve Raise by ArceusX, for founders, is not live yet.
 
 servers:
@@ -243,10 +243,10 @@ paths:
   /screen:
     post:
       operationId: runScreen
-      summary: "Start a Quick Screen inside Sieve Invest"
+      summary: "Start a Screen inside Sieve Invest"
       description: >
-        Creates a deal, optionally stores pitch deck text, and starts a Quick Screen.
-        Quick Screen is a feature inside Sieve Invest by ArceusX.
+        Creates a deal, optionally stores pitch deck text, and starts a Screen.
+        Screen is a feature inside Sieve Invest by ArceusX.
         Returns an analysis_id to poll for status and results.
         The endpoint can return a rate-limit error when the key's allowance is exhausted.
       requestBody:
@@ -278,7 +278,7 @@ paths:
   /analysis/{analysis_id}/status:
     get:
       operationId: getAnalysisStatus
-      summary: "Check Quick Screen progress"
+      summary: "Check Screen progress"
       description: >
         Returns progress, including which groups have completed,
         their scores, and which are still in progress.
@@ -314,9 +314,9 @@ paths:
   /analysis/{analysis_id}/summary:
     get:
       operationId: getAnalysisSummary
-      summary: "Get a completed Quick Screen summary"
+      summary: "Get a completed Screen summary"
       description: >
-        Returns the completed Quick Screen summary: the score on a 148-scoring-point rubric
+        Returns the completed Screen summary: the score on a 148-scoring-point rubric
         (68 scored questions), any meeting suggestion, the executive summary, IMPACT-X profile,
         strengths, and concerns. Only available after status is complete.
       parameters:
