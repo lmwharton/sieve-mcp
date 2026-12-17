@@ -1,0 +1,82 @@
+name: Publish Sieve MCP 0.4.0 to the MCP Registry
+
+"on":
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/publish-mcp.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish 0.4.0 to the official MCP Registry (unchecked only verifies)
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the exact GitHub release and public PyPI files
+        run: |
+          set -euo pipefail
+          mkdir registry-dist
+          cd registry-dist
+          curl -fsS --max-time 20 https://api.github.com/repos/lmwharton/sieve-mcp/commits/v0.4.0 \
+            | jq -e '.sha == "f0c9bf404279e6aef81e722139dd0a5e95947d25"'
+          curl -fsS --max-time 20 -o server.json https://raw.githubusercontent.com/lmwharton/sieve-mcp/f0c9bf404279e6aef81e722139dd0a5e95947d25/server.json
+          jq -e '.name == "io.github.lmwharton/sieve-mcp" and .version == "0.4.0"
+            and .repository.url == "https://github.com/lmwharton/sieve-mcp"
+            and (.packages | length == 1)
+            and (.packages[0] | .registryType == "pypi" and .identifier == "sieve-mcp"
+              and .version == "0.4.0" and (.registryBaseUrl == null) and .transport.type == "stdio")' server.json
+          curl -fsS --max-time 20 https://pypi.org/pypi/sieve-mcp/0.4.0/json \
+            | jq -e '.info.name == "sieve-mcp" and .info.version == "0.4.0"
+              and ([.urls[] | select(.yanked == false) | .filename] | sort
+                == ["sieve_mcp-0.4.0-py3-none-any.whl", "sieve_mcp-0.4.0.tar.gz"])'
+
+      - name: Download and verify the official publisher
+        run: |
+          set -euo pipefail
+          cd registry-dist
+          curl -fsSL --proto '=https' --max-time 30 -o publisher.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.34/mcp-publisher_linux_amd64.tar.gz
+          printf '%s  publisher.tar.gz\n' '30151c42b54148b753b35822aad96b3c408455adbd253a88a41acf94b00a8692' | sha256sum -c -
+          tar -xOf publisher.tar.gz mcp-publisher > mcp-publisher
+          chmod 0755 mcp-publisher
+          ./mcp-publisher --help >/dev/null
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: registry-dist-040
+          path: |
+            registry-dist/server.json
+            registry-dist/publisher.tar.gz
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      github.repository == 'lmwharton/sieve-mcp' && github.ref == 'refs/heads/main'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: sieve-mcp-registry-040
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: registry-dist-040
+      - name: Authenticate and publish only the frozen 0.4.0 manifest
+        run: |
+          set -euo pipefail
+          printf '%s  publisher.tar.gz\n' '30151c42b54148b753b35822aad96b3c408455adbd253a88a41acf94b00a8692' | sha256sum -c -
+          tar -xOf publisher.tar.gz mcp-publisher > mcp-publisher
+          chmod 0755 mcp-publisher
+          manifest=https://raw.githubusercontent.com/lmwharton/sieve-mcp/f0c9bf404279e6aef81e722139dd0a5e95947d25/server.json
+          curl -fsS --max-time 20 "$manifest" | cmp - server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
