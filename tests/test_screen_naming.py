@@ -61,10 +61,22 @@ def _repository_label_hits() -> list[str]:
 class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
     """Docs say Screen. Clients still call the same tools on the same server."""
 
-    def test_server_name_and_package_version_stay_at_the_released_values(self) -> None:
-        """The connect-time server name and the unpublished 0.4.0 version stay put."""
+    def test_server_name_stays_compatible(self) -> None:
+        """Existing clients receive the same connect-time server name."""
         self.assertEqual(server.mcp.name, "Sieve AI Due Diligence")
-        self.assertEqual(__version__, "0.4.0")
+
+    def test_release_metadata_versions_match(self) -> None:
+        """Project metadata, runtime, and registry describe the same release."""
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        # Read the static project version without requiring tomllib on Python 3.10.
+        project_table = pyproject.split("[project]\n", 1)[1].split("\n[", 1)[0]
+        versions = re.findall(r'^version\s*=\s*"([^"]+)"\s*$', project_table, re.MULTILINE)
+        self.assertEqual(versions, [__version__])
+
+        manifest = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], __version__)
+        self.assertEqual(len(manifest["packages"]), 1)
+        self.assertEqual(manifest["packages"][0]["version"], __version__)
 
     def test_registry_description_stays_within_100_characters(self) -> None:
         """server.json description matches the registry schema maxLength of 100."""
@@ -73,8 +85,6 @@ class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(description, _REGISTRY_DESCRIPTION)
         self.assertLessEqual(len(description), 100)
         self.assertGreaterEqual(len(description), 1)
-        self.assertEqual(manifest["version"], "0.4.0")
-        self.assertEqual(manifest["packages"][0]["version"], "0.4.0")
         self.assertIsNone(_RETIRED_LABEL.search(description))
 
     def test_package_and_readme_keep_the_verified_product_claims(self) -> None:
@@ -94,7 +104,6 @@ class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
                 text,
             )
 
-        self.assertIn('version = "0.4.0"', pyproject)
         self.assertIn('"screen"', pyproject)
         self.assertIn("Screen is a feature inside Sieve Invest.", readme)
         self.assertIn("`external_evidence`", readme)

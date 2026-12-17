@@ -33,6 +33,8 @@ Completed results can also include the IMPACT-X groups the API returns: Innovato
 
 ### Install
 
+This README describes the current source. The `pip` and `uvx` commands below install the latest published PyPI release, which can still use older feature wording.
+
 ```bash
 pip install sieve-mcp
 ```
