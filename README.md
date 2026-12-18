@@ -9,7 +9,7 @@
 
 # Sieve MCP Server
 
-**Sieve Invest by ArceusX, for investors.** Sieve is the shared brand. Screen is a feature inside Sieve Invest.
+**Sieve Invest, for investors.** Sieve is the shared brand. Screen is a feature inside Sieve Invest.
 
 Sieve reads a pitch deck, shows deck-page references when available, scores against a 148-scoring-point rubric (68 scored questions), and lists questions to ask the founder. Screen checks up to three material claims against outside sources, one web search each; a claim it can't check stays not verified.
 
@@ -17,7 +17,7 @@ This package is headless. Its text and logo include no founder name or face.
 
 This server gives authenticated MCP clients access to the Sieve Invest account for your API key. You can read deals, data rooms, completed Screen results, memos, and usage. A new screen, or a re-screen, starts only when you request it.
 
-Sieve Raise by ArceusX, for founders, is not live yet. This package does not include Sieve Raise.
+Sieve Raise, for founders, is not live yet. This package does not include Sieve Raise.
 
 ### What a Screen does
 
@@ -231,7 +231,7 @@ Account and API links use the existing hostnames:
 
 - **Web app** — [app.sieve.arceusxventures.com](https://app.sieve.arceusxventures.com)
 - **REST API** — [api.sieve.arceusxventures.com/api/docs](https://api.sieve.arceusxventures.com/api/docs)
-- **Sieve Raise by ArceusX, for founders** — not live yet
+- **Sieve Raise, for founders** — not live yet
 
 ## Links
 
@@ -247,6 +247,6 @@ MIT
 
 ---
 
-[Sieve Invest by ArceusX](https://sieve.arceusxventures.com)
+[Sieve Invest](https://sieve.arceusxventures.com)
 
 <!-- mcp-name: io.github.lmwharton/sieve-mcp -->

@@ -30,7 +30,7 @@ _TOOL_NAMES = (
 )
 
 _REGISTRY_DESCRIPTION = (
-    "Sieve Invest by ArceusX, for investors. "
+    "Sieve Invest, for investors. "
     "148-scoring-point rubric (68 scored questions)."
 )
 
@@ -95,7 +95,8 @@ class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
         instructions = server.mcp.instructions or ""
 
         for text in (pyproject, readme, instructions):
-            self.assertIn("Sieve Invest by ArceusX", text)
+            self.assertIn("Sieve Invest", text)
+            self.assertNotIn("by ArceusX", text)
             self.assertIn("deck-page references when available", text)
             self.assertIn("148-scoring-point rubric (68 scored questions)", text)
             self.assertIn(
@@ -121,6 +122,7 @@ class ScreenNamingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("external_evidence", server.sieve_results.__doc__ or "")
         self.assertIn("Meeting suggestion: YES, MAYBE or NO", openapi)
         self.assertIn("title: Sieve Invest Screen API", openapi)
+        self.assertNotIn("by ArceusX", openapi)
 
     async def test_registered_tools_keep_names_and_have_no_retired_parameters(self) -> None:
         """Existing tool names stay registered. Nothing needs a compatibility alias."""
