@@ -1,8 +1,8 @@
-"""Sieve Invest by ArceusX MCP server.
+"""Sieve Invest MCP server.
 
 Exposes Sieve Invest Screen tools to MCP clients.
 Screen is a feature inside Sieve Invest.
-Sieve Raise by ArceusX is not live yet.
+Sieve Raise is not live yet.
 """
 
 import os
@@ -18,14 +18,14 @@ from sieve_mcp import client
 mcp = FastMCP(
     "Sieve AI Due Diligence",
     instructions=(
-        "Sieve Invest by ArceusX, for investors. Sieve is the shared brand. "
+        "Sieve Invest, for investors. Sieve is the shared brand. "
         "Screen is a feature inside Sieve Invest. "
         "Sieve reads a pitch deck, shows deck-page references when available, "
         "scores against a 148-scoring-point rubric (68 scored questions), "
         "and lists questions to ask the founder. "
         "Screen checks up to three material claims against outside sources, "
         "one web search each; a claim it can't check stays not verified. "
-        "Sieve Raise by ArceusX, for founders, is not live yet.\n\n"
+        "Sieve Raise, for founders, is not live yet.\n\n"
         "WORKFLOW:\n"
         "1. Add documents: sieve_dataroom_add with company_name + file/text/url\n"
         "   - Creates the deal automatically on first add\n"
@@ -123,7 +123,7 @@ async def sieve_screen(
 ) -> dict:
     """Start a Screen on a startup.
 
-    Screen is a feature inside Sieve Invest by ArceusX.
+    Screen is a feature inside Sieve Invest.
     Sieve reads a pitch deck, shows deck-page references when available,
     scores against a 148-scoring-point rubric (68 scored questions), and lists
     questions to ask the founder. Screen checks up to three material claims

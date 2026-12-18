@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lmwharton/sieve-mcp",
-  "description": "Sieve Invest by ArceusX, for investors. 148-scoring-point rubric (68 scored questions).",
+  "description": "Sieve Invest, for investors. 148-scoring-point rubric (68 scored questions).",
   "repository": {
     "url": "https://github.com/lmwharton/sieve-mcp",
     "source": "github"
   },
-  "version": "0.4.1",
+  "version": "0.4.2",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "sieve-mcp",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "transport": {
         "type": "stdio"
       },

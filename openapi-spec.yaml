@@ -3,11 +3,11 @@ info:
   title: Sieve Invest Screen API
   version: "1.0.0"
   description: >
-    Sieve Invest by ArceusX, for investors. Screen is a feature inside Sieve Invest.
+    Sieve Invest, for investors. Screen is a feature inside Sieve Invest.
     Sieve reads a pitch deck and scores it against a 148-scoring-point rubric (68 scored questions).
     Screen checks up to three material claims against outside sources, one web search each; a claim it can't check stays not verified.
     These endpoints start a Screen, report its progress, return the completed summary, and report usage.
-    Sieve Raise by ArceusX, for founders, is not live yet.
+    Sieve Raise, for founders, is not live yet.
 
 servers:
   - url: https://api.sieve.arceusxventures.com/api/v1/public
@@ -247,7 +247,7 @@ paths:
       summary: "Start a Screen inside Sieve Invest"
       description: >
         Creates a deal, optionally stores pitch deck text, and starts a Screen.
-        Screen is a feature inside Sieve Invest by ArceusX.
+        Screen is a feature inside Sieve Invest.
         Returns an analysis_id to poll for status and results.
         The endpoint can return a rate-limit error when the key's allowance is exhausted.
       requestBody:
